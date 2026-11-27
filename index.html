@@ -1,259 +1,1633 @@
 <!DOCTYPE html>
+
 <html lang="kk">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ҰБТ PRO — Толық нұсқа (140 балл)</title>
+
+<meta name="theme-color" content="#173f2c">
+
+<title>ҰБТ PRO — Дайындық платформасы</title>
+
 <style>
+
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7f4;color:#202b25;font-family:Arial,sans-serif}
-header{background:#173f2c;color:white;padding:24px 18px}
-header h1{margin:0;font-size:27px;letter-spacing:1px}
-header p{margin:8px 0 0;color:#d5e5d8}
-main{max-width:900px;margin:25px auto;padding:0 15px}
-.card{background:white;border:1px solid #e3e9e2;border-radius:18px;padding:22px;margin-bottom:17px}
-h2{font-size:20px;margin-top:0}
-.mode-tabs{display:flex;gap:10px;margin-bottom:18px}
-.mode-btn{flex:1;background:#edf2ed;color:#23442f;font-weight:bold}
-.mode-btn.active{background:#205b3b;color:white}
-.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:15px}
-.subject{border:1px solid #dce5dc;background:#fff;border-radius:13px;padding:14px 12px;text-align:left;cursor:pointer;color:#263b2e}
-.subject:hover,.subject.active{border:2px solid #286342;background:#eff6ef}
-.subject strong{display:block;margin-bottom:5px;font-size:15px}
-button{background:#205b3b;color:white;border:0;border-radius:11px;padding:13px 18px;font-size:15px;cursor:pointer}
-button:disabled{opacity:.4;cursor:default}
-.secondary{background:#edf2ed;color:#23442f}
-.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#526557;font-size:14px}
-.subject-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;border-bottom:1px solid #e3e9e2;padding-bottom:10px}
-.sub-tab{padding:8px 12px;font-size:13px;background:#edf2ed;color:#263b2e;border-radius:8px}
-.sub-tab.active{background:#173f2c;color:white}
-.progress{height:8px;background:#e8eee8;border-radius:9px;margin:12px 0;overflow:hidden}
-.bar{height:100%;width:0;background:#31754b;transition:.2s}
-.context-box{background:#f8faf7;border-left:4px solid #286342;padding:12px 15px;margin:12px 0;font-size:14px;line-height:1.5;border-radius:0 8px 8px 0}
-.option{display:block;width:100%;text-align:left;background:#f4f7f3;color:#263b2e;margin:9px 0;border:1px solid #e0e8df;line-height:1.4}
-.option.selected{background:#e2f0e5;border:2px solid #32734a;font-weight:bold}
-.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:18px 0}
-.nav button{padding:8px 3px;background:#edf2ed;color:#294633;font-size:13px}
-.nav button.done{background:#d9ebdd}
-.nav button.current{background:#205b3b;color:white}
-.small{font-size:13px;color:#68786d}
-.badge{display:inline-block;background:#e2f0e5;color:#173f2c;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:bold;margin-bottom:8px}
-.hidden{display:none}
-.result{font-size:32px;color:#205b3b;font-weight:bold}
-footer{text-align:center;color:#78847b;padding:25px;font-size:12px}
+
+:root{
+
+ --green:#173f2c;
+
+ --green2:#245c3c;
+
+ --light:#eaf2eb;
+
+ --bg:#f4f7f3;
+
+ --text:#233329;
+
+ --muted:#718075;
+
+ --border:#e1e9e0;
+
+ --red:#a33c3c;
+
+}
+
+body{
+
+ margin:0;
+
+ background:var(--bg);
+
+ color:var(--text);
+
+ font-family:Arial,sans-serif;
+
+}
+
+header{
+
+ background:var(--green);
+
+ color:white;
+
+ padding:23px 20px;
+
+}
+
+.header-inner{
+
+ max-width:1000px;
+
+ margin:auto;
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+ gap:15px;
+
+}
+
+header h1{
+
+ margin:0;
+
+ font-size:27px;
+
+ letter-spacing:1px;
+
+}
+
+header p{
+
+ margin:7px 0 0;
+
+ color:#d4e5d8;
+
+ font-size:13px;
+
+}
+
+.header-tag{
+
+ border:1px solid #66836e;
+
+ padding:9px 12px;
+
+ border-radius:10px;
+
+ font-size:12px;
+
+}
+
+main{
+
+ max-width:1000px;
+
+ margin:26px auto;
+
+ padding:0 15px;
+
+}
+
+.card{
+
+ background:white;
+
+ border:1px solid var(--border);
+
+ border-radius:17px;
+
+ padding:22px;
+
+ margin-bottom:17px;
+
+ box-shadow:0 3px 14px rgba(20,50,30,.025);
+
+}
+
+h2{font-size:20px;margin:0 0 17px}
+
+h3{font-size:16px}
+
+p{line-height:1.5}
+
+button{
+
+ border:0;
+
+ border-radius:11px;
+
+ padding:13px 17px;
+
+ background:var(--green2);
+
+ color:white;
+
+ font-size:14px;
+
+ font-weight:600;
+
+ cursor:pointer;
+
+}
+
+button:disabled{opacity:.5;cursor:not-allowed}
+
+button:active{transform:scale(.99)}
+
+.secondary{
+
+ background:#edf2ed;
+
+ color:var(--green);
+
+}
+
+.danger{background:#923b3b}
+
+.mode-tabs{
+
+ display:grid;
+
+ grid-template-columns:1fr 1fr;
+
+ gap:9px;
+
+ margin-bottom:20px;
+
+}
+
+.mode-btn{
+
+ background:#edf2ed;
+
+ color:var(--green);
+
+}
+
+.mode-btn.active{
+
+ background:var(--green);
+
+ color:white;
+
+}
+
+.subjects{
+
+ display:grid;
+
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+
+ gap:10px;
+
+}
+
+.subject{
+
+ text-align:left;
+
+ background:white;
+
+ color:var(--text);
+
+ border:1px solid var(--border);
+
+ padding:15px;
+
+ min-height:72px;
+
+}
+
+.subject.active{
+
+ background:#edf5ee;
+
+ border:2px solid var(--green2);
+
+}
+
+.subject strong{
+
+ display:block;
+
+ margin-bottom:6px;
+
+}
+
+.small{
+
+ color:var(--muted);
+
+ font-size:12px;
+
+ line-height:1.5;
+
+}
+
+.note{
+
+ background:#f0f5ef;
+
+ border-left:4px solid var(--green2);
+
+ padding:12px 14px;
+
+ border-radius:5px 10px 10px 5px;
+
+ font-size:13px;
+
+ line-height:1.5;
+
+ margin:15px 0;
+
+}
+
+.row{
+
+ display:flex;
+
+ align-items:center;
+
+ gap:9px;
+
+ flex-wrap:wrap;
+
+}
+
+.topline{
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+ gap:10px;
+
+ flex-wrap:wrap;
+
+ font-size:14px;
+
+ color:#56685b;
+
+}
+
+.timer{
+
+ font-weight:bold;
+
+ font-size:18px;
+
+ color:var(--green);
+
+}
+
+.timer.warning{color:#bd3939}
+
+.progress{
+
+ height:8px;
+
+ background:#e8eee8;
+
+ border-radius:20px;
+
+ overflow:hidden;
+
+ margin:14px 0;
+
+}
+
+.bar{
+
+ height:100%;
+
+ width:0;
+
+ background:#34774b;
+
+ transition:width .2s;
+
+}
+
+.subject-tabs{
+
+ display:flex;
+
+ gap:7px;
+
+ overflow-x:auto;
+
+ padding:12px 0;
+
+ border-bottom:1px solid var(--border);
+
+}
+
+.sub-tab{
+
+ white-space:nowrap;
+
+ background:#edf2ed;
+
+ color:var(--green);
+
+ padding:9px 12px;
+
+ font-size:12px;
+
+}
+
+.sub-tab.active{
+
+ background:var(--green);
+
+ color:white;
+
+}
+
+.badge{
+
+ display:inline-block;
+
+ background:#e4f0e5;
+
+ color:var(--green);
+
+ padding:6px 10px;
+
+ border-radius:7px;
+
+ font-size:12px;
+
+ font-weight:bold;
+
+}
+
+.context-box{
+
+ background:#f7faf6;
+
+ border-left:4px solid var(--green2);
+
+ border-radius:5px 10px 10px 5px;
+
+ padding:14px;
+
+ margin:15px 0;
+
+ font-size:14px;
+
+ line-height:1.6;
+
+}
+
+.question{
+
+ font-size:19px;
+
+ line-height:1.5;
+
+ margin:17px 0;
+
+}
+
+.option{
+
+ display:block;
+
+ width:100%;
+
+ text-align:left;
+
+ background:#f7f9f6;
+
+ color:var(--text);
+
+ border:1px solid var(--border);
+
+ margin:9px 0;
+
+ padding:14px;
+
+ line-height:1.5;
+
+ font-weight:normal;
+
+}
+
+.option.selected{
+
+ background:#e5f1e7;
+
+ border:2px solid #34774b;
+
+}
+
+.option.correct{
+
+ background:#e2f2e5;
+
+ border:2px solid #34774b;
+
+}
+
+.option.wrong{
+
+ background:#f9eaea;
+
+ border:2px solid #bd5555;
+
+}
+
+.nav{
+
+ display:grid;
+
+ grid-template-columns:repeat(auto-fill,minmax(39px,1fr));
+
+ gap:6px;
+
+ margin:19px 0;
+
+}
+
+.nav button{
+
+ padding:9px 3px;
+
+ background:#edf2ed;
+
+ color:var(--green);
+
+ font-size:12px;
+
+}
+
+.nav button.done{background:#d8eadb}
+
+.nav button.current{background:var(--green);color:white}
+
+.nav button.flagged{border:2px solid #c28b36}
+
+.hidden{display:none!important}
+
+.result{
+
+ font-size:34px;
+
+ font-weight:bold;
+
+ color:var(--green);
+
+ margin:12px 0;
+
+}
+
+.stat-grid{
+
+ display:grid;
+
+ grid-template-columns:repeat(3,1fr);
+
+ gap:10px;
+
+ margin:18px 0;
+
+}
+
+.stat{
+
+ background:#f4f7f3;
+
+ padding:14px;
+
+ border-radius:12px;
+
+}
+
+.stat strong{
+
+ display:block;
+
+ font-size:21px;
+
+ margin-bottom:5px;
+
+}
+
+.review-item{
+
+ border:1px solid var(--border);
+
+ border-radius:12px;
+
+ padding:14px;
+
+ margin:12px 0;
+
+ font-size:14px;
+
+ line-height:1.5;
+
+}
+
+.review-item strong{display:block;margin-bottom:7px}
+
+.good{color:#267043}
+
+.bad{color:#a33c3c}
+
+footer{
+
+ text-align:center;
+
+ padding:25px;
+
+ color:#829087;
+
+ font-size:12px;
+
+}
+
+@media(max-width:600px){
+
+ header{padding:19px 15px}
+
+ header h1{font-size:23px}
+
+ .header-tag{font-size:10px}
+
+ .card{padding:17px}
+
+ .question{font-size:17px}
+
+ .stat-grid{grid-template-columns:1fr 1fr}
+
+ .mode-tabs{grid-template-columns:1fr}
+
+}
+
 </style>
+
 </head>
+
 <body>
 
 <header>
-<h1>ҰБТ PRO</h1>
-<p>Білім. Дайындық. Нәтиже. (140 балдық жүйе)</p>
+
+ <div class="header-inner">
+
+  <div>
+
+   <h1>ҰБТ PRO</h1>
+
+   <p>Білім. Дайындық. Нәтиже.</p>
+
+  </div>
+
+  <div class="header-tag">140 БАЛЛ ЖҮЙЕСІ</div>
+
+ </div>
+
 </header>
 
 <main>
+
+<!-- БАСТЫ БЕТ -->
+
 <section id="home">
-<div class="card">
-<h2>Режимді таңда</h2>
-<div class="mode-tabs">
-<button class="mode-btn active" id="btnFull" onclick="setMode('full')">Толық ҰБТ (140 балл)</button>
-<button class="mode-btn" id="btnSingle" onclick="setMode('single')">Бір пән бойынша</button>
-</div>
 
-<div id="fullSetup">
-<p class="small">Міндетті пәндер (Қазақстан тарихы 20, Оқу сауаттылығы 10, Мат. сауаттылық 10) автоматты түрде қосылады. Бейіндік комбинацияны таңда:</p>
-<div class="subjects" id="comboList"></div>
-</div>
+ <div class="card">
 
-<div id="singleSetup" class="hidden">
-<p class="small">Бір пәнді таңдап, тақырыптық тест тапсыр:</p>
-<div class="subjects" id="singleList"></div>
-</div>
+  <h2>Дайындық режимі</h2>
 
-<br>
-<button onclick="startTest()">Тестті бастау</button>
-</div>
+  <div class="mode-tabs">
 
-<div class="card">
-<h2>Менің нәтижелерім</h2>
-<div id="history">Әзірге тест тапсырған жоқсың.</div>
-</div>
+   <button id="btnFull" class="mode-btn active"
+
+   onclick="setMode('full')">Толық ҰБТ</button>
+
+   <button id="btnSingle" class="mode-btn"
+
+   onclick="setMode('single')">Бір пән</button>
+
+  </div>
+
+  <div id="fullSetup">
+
+   <p class="small">Бейіндік пәндер комбинациясын таңда:</p>
+
+   <div class="subjects" id="comboList"></div>
+
+  </div>
+
+  <div id="singleSetup" class="hidden">
+
+   <p class="small">Қай пәннен дайындалғың келеді?</p>
+
+   <div class="subjects" id="singleList"></div>
+
+  </div>
+
+  <div class="note">
+
+   Тест базасы әзірге демонстрациялық сұрақтардан тұрады.
+
+   Нәтиже нақты дұрыс жауаптар саны бойынша есептеледі.
+
+   Бұл ресми ҰБТ сертификаттық балы емес.
+
+  </div>
+
+  <button onclick="startTest()" style="width:100%">
+
+   Тестті бастау →
+
+  </button>
+
+ </div>
+
+ <div class="card">
+
+  <h2>Менің нәтижелерім</h2>
+
+  <div id="history">
+
+   <p class="small">Әзірге тест тапсырған жоқсың.</p>
+
+  </div>
+
+  <button class="secondary" onclick="clearHistory()">
+
+   Тарихты тазалау
+
+  </button>
+
+ </div>
+
 </section>
+
+<!-- ТЕСТ -->
 
 <section id="exam" class="hidden">
-<div class="card">
-<div class="topline">
-<strong id="examTitle">ҰБТ</strong>
-<strong id="timer">04:00:00</strong>
-</div>
 
-<div class="subject-tabs" id="subjectTabs"></div>
+ <div class="card">
 
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="topline">
-<span id="counter"></span><span id="answered"></span>
-</div>
+  <div class="topline">
 
-<div id="badgeArea" style="margin-top:12px"></div>
-<div id="contextArea"></div>
-<h2 id="question" style="margin-top:8px"></h2>
-<div id="options"></div>
+   <strong id="examTitle">ҰБТ PRO</strong>
 
-<div class="nav" id="navigation"></div>
+   <span class="timer" id="timer">04:00:00</span>
 
-<div class="row">
-<button class="secondary" onclick="previous()">← Артқа</button>
-<button onclick="next()">Келесі →</button>
-<button style="margin-left:auto;background:#8f2d2d" onclick="finish()">Тестті аяқтау</button>
-</div>
-</div>
+  </div>
+
+  <div class="subject-tabs" id="subjectTabs"></div>
+
+  <div class="progress">
+
+   <div class="bar" id="bar"></div>
+
+  </div>
+
+  <div class="topline">
+
+   <span id="counter"></span>
+
+   <span id="answered"></span>
+
+  </div>
+
+  <div style="margin-top:17px">
+
+   <span class="badge" id="badgeArea"></span>
+
+  </div>
+
+  <div id="contextArea"></div>
+
+  <h2 class="question" id="question"></h2>
+
+  <p class="small" id="hint"></p>
+
+  <div id="options"></div>
+
+  <div class="nav" id="navigation"></div>
+
+  <div class="row">
+
+   <button class="secondary" onclick="previous()">← Артқа</button>
+
+   <button onclick="next()">Келесі →</button>
+
+   <button class="danger" onclick="finish()">Аяқтау</button>
+
+  </div>
+
+ </div>
+
 </section>
+
+<!-- НӘТИЖЕ -->
 
 <section id="results" class="hidden">
-<div class="card">
-<h2>Тест нәтижесі</h2>
-<div class="result" id="score"></div>
-<p id="feedback"></p>
-<div id="breakdown"></div>
-<hr style="border:0;border-top:1px solid #e3e9e2;margin:20px 0">
-<div id="review"></div>
-<br>
-<button onclick="goHome()">Басты бетке оралу</button>
-</div>
+
+ <div class="card">
+
+  <h2>Тест нәтижесі</h2>
+
+  <div class="result" id="score"></div>
+
+  <p id="feedback"></p>
+
+  <div class="stat-grid">
+
+   <div class="stat">
+
+    <strong id="correctStat">0</strong>
+
+    <span class="small">Дұрыс</span>
+
+   </div>
+
+   <div class="stat">
+
+    <strong id="wrongStat">0</strong>
+
+    <span class="small">Қате</span>
+
+   </div>
+
+   <div class="stat">
+
+    <strong id="percentStat">0%</strong>
+
+    <span class="small">Нәтиже</span>
+
+   </div>
+
+  </div>
+
+  <h3>Пәндер бойынша нәтиже</h3>
+
+  <div id="breakdown"></div>
+
+  <hr style="border:0;border-top:1px solid #e1e9e0;margin:22px 0">
+
+  <h3>Қателерді талдау</h3>
+
+  <div id="review"></div>
+
+  <br>
+
+  <button onclick="goHome()" style="width:100%">
+
+   Басты бетке оралу
+
+  </button>
+
+ </div>
+
 </section>
+
 </main>
 
-<footer>ҰБТ PRO · Ұлттық бірыңғай тестілеуге дайындық платформасы</footer>
+<footer>
 
-<script src="questions.js"></script>
+ ҰБТ PRO · Дайындық платформасы
+
+</footer>
+
 <script>
-const combos = [
- {id:"geo-math", name:"География + Математика", p1:"География", p2:"Математика"},
- {id:"phys-math", name:"Физика + Математика", p1:"Физика", p2:"Математика"},
- {id:"bio-chem", name:"Биология + Химия", p1:"Биология", p2:"Химия"},
- {id:"inf-math", name:"Информатика + Математика", p1:"Информатика", p2:"Математика"},
- {id:"hist-law", name:"Дүниежүзі тарихы + Құқық негіздері", p1:"Дүниежүзі тарихы", p2:"Құқық негіздері"},
- {id:"eng-hist", name:"Ағылшын тілі + Дүниежүзі тарихы", p1:"Ағылшын тілі", p2:"Дүниежүзі тарихы"}
+
+/* =========================
+
+   СҰРАҚТАР БАЗАСЫ
+
+========================= */
+
+const bank = {
+
+"Қазақстан тарихы":[
+
+{q:"Қазақ хандығының негізін қалаған хандар:",o:["Абылай мен Әбілқайыр","Керей мен Жәнібек","Қасым мен Тәуке","Есім мен Хақназар"],a:1},
+
+{q:"Қазақстан тәуелсіздігін қай жылы жариялады?",o:["1986","1990","1991","1995"],a:2},
+
+{q:"«Жеті жарғы» қай ханның тұсында қабылданды?",o:["Қасым хан","Есім хан","Тәуке хан","Абылай хан"],a:2},
+
+{q:"Торғайдағы 1916 жылғы көтерілісті басқарған:",o:["Бекболат Әшекеев","Амангелді Иманов","Тоқаш Бокин","Ұзақ Саурықов"],a:1},
+
+{q:"Алтын Орданың негізін қалаған хан:",o:["Жошы","Батый","Берке","Өзбек"],a:1}
+
+],
+
+"Оқу сауаттылығы":[
+
+{context:"Кітап оқу адамның сөздік қорын байытып, ойлау қабілетін дамытады. Күн сайын оқу әдеті білімді тереңдетеді.",q:"Мәтіннің негізгі ойы:",o:["Кітап қымбат тұрады","Оқу адамның дамуына көмектеседі","Барлық кітап бірдей","Оқу тек мектепте қажет"],a:1},
+
+{context:"Кітап оқу адамның сөздік қорын байытып, ойлау қабілетін дамытады. Күн сайын оқу әдеті білімді тереңдетеді.",q:"«Сөздік қорын байыту» тіркесінің мағынасы:",o:["Көп сөйлеу","Жаңа сөздерді меңгеру","Өлең жазу","Дауысты қатты шығару"],a:1}
+
+],
+
+"Математикалық сауаттылық":[
+
+{q:"Тауардың бағасы 20%-ға арзандап, 8000 теңге болды. Бастапқы бағасы:",o:["9000","9600","10000","12000"],a:2},
+
+{q:"Автокөлік 3 сағатта 240 км жүрді. Орташа жылдамдығы:",o:["60 км/сағ","70 км/сағ","80 км/сағ","90 км/сағ"],a:2},
+
+{q:"5 жұмысшы жұмысты 12 күнде бітіреді. 6 жұмысшы неше күнде бітіреді?",o:["8","9","10","14"],a:2}
+
+],
+
+"География":[
+
+{q:"Жер шарындағы ең үлкен мұхит:",o:["Атлант","Үнді","Солтүстік Мұзды","Тынық"],a:3},
+
+{q:"Қазақстанның ең биік нүктесі:",o:["Хан Тәңірі","Бесбақан","Мұзтау","Қаратау"],a:0},
+
+{q:"Қазақстанмен құрлықта шектесетін мемлекеттерді белгіле:",o:["Ресей","Қытай","Моңғолия","Өзбекстан","Түрікменстан"],a:[0,1,3,4]}
+
+],
+
+"Математика":[
+
+{q:"Теңдеуді шеш: 3x + 7 = 22.",o:["3","4","5","6"],a:2},
+
+{q:"Тік төртбұрыштың ұзындығы 8 см, ені 5 см. Ауданы:",o:["13 см²","26 см²","40 см²","80 см²"],a:2},
+
+{q:"x² - 9 = 0 теңдеуінің түбірлері:",o:["-3","0","3","9","-9"],a:[0,2]}
+
+],
+
+"Биология":[
+
+{q:"Жасушаның энергия станциясы:",o:["Рибосома","Митохондрия","Лизосома","Ядро"],a:1},
+
+{q:"Адам жүрегі неше қуыстан тұрады?",o:["2","3","4","5"],a:2}
+
+],
+
+"Химия":[
+
+{q:"Судың химиялық формуласы:",o:["CO₂","H₂O","NaCl","H₂SO₄"],a:1},
+
+{q:"Ең жеңіл химиялық элемент:",o:["Гелий","Сутек","Оттек","Литий"],a:1}
+
+],
+
+"Физика":[
+
+{q:"Күштің өлшем бірлігі:",o:["Джоуль","Ватт","Ньютон","Паскаль"],a:2},
+
+{q:"Жарықтың вакуумдағы жылдамдығы:",o:["3·10⁸ м/с","3·10⁵ м/с","340 м/с","9,8 м/с²"],a:0}
+
+],
+
+"Информатика":[
+
+{q:"1 байтта неше бит бар?",o:["4","8","16","32"],a:1},
+
+{q:"Python тілінде экранға мәлімет шығару:",o:["input()","print()","def()","return()"],a:1}
+
+],
+
+"Дүниежүзі тарихы":[
+
+{q:"Екінші дүниежүзілік соғыс басталған жыл:",o:["1914","1939","1941","1945"],a:1}
+
+],
+
+"Құқық негіздері":[
+
+{q:"Қазақстан Республикасының қазіргі Конституциясы қабылданған жыл:",o:["1991","1993","1995","1997"],a:2}
+
+],
+
+"Ағылшын тілі":[
+
+{q:"Choose the correct form: She ___ to school every day.",o:["go","goes","going","gone"],a:1}
+
+]
+
+};
+
+/* =========================
+
+   КОМБИНАЦИЯЛАР
+
+========================= */
+
+const combos=[
+
+{id:"bio",name:"Биология + Химия",p1:"Биология",p2:"Химия"},
+
+{id:"inf",name:"Информатика + Математика",p1:"Информатика",p2:"Математика"},
+
+{id:"phys",name:"Физика + Математика",p1:"Физика",p2:"Математика"},
+
+{id:"geo",name:"География + Математика",p1:"География",p2:"Математика"},
+
+{id:"law",name:"Дүниежүзі тарихы + Құқық негіздері",p1:"Дүниежүзі тарихы",p2:"Құқық негіздері"},
+
+{id:"eng",name:"Ағылшын тілі + Дүниежүзі тарихы",p1:"Ағылшын тілі",p2:"Дүниежүзі тарихы"}
+
 ];
 
-const allSubjects = [
- "Қазақстан тарихы", "Оқу сауаттылығы", "Математикалық сауаттылық",
- "Математика", "География", "Физика", "Биология", "Химия",
- "Информатика", "Дүниежүзі тарихы", "Құқық негіздері", "Ағылшын тілі"
-];
+/* =========================
 
-let mode = "full";
-let selectedCombo = combos[0];
-let selectedSingle = allSubjects[0];
-let activeSections = [];
-let currentSecIdx = 0;
-let currentQIdx = 0;
-let userAnswers = {};
-let timeLeft = 240 * 60;
-let clock = null;
+   ЖҰМЫС ЛОГИКАСЫ
+
+========================= */
+
+let mode="full";
+
+let selectedCombo=combos[3];
+
+let selectedSingle="География";
+
+let sections=[];
+
+let sectionIndex=0;
+
+let questionIndex=0;
+
+let answers={};
+
+let timeLeft=14400;
+
+let clock=null;
+
+const $=id=>document.getElementById(id);
 
 function initUI(){
- const cList = document.getElementById("comboList");
- combos.forEach(c => {
-  const b = document.createElement("button");
-  b.className = "subject" + (c.id === selectedCombo.id ? " active" : "");
-  b.innerHTML = "<strong>"+c.name+"</strong><span class='small'>120 сұрақ · 140 балл</span>";
-  b.onclick = () => {
-   selectedCombo = c;
+
+ $("comboList").innerHTML="";
+
+ combos.forEach(c=>{
+
+  const b=document.createElement("button");
+
+  b.className="subject"+(c.id===selectedCombo.id?" active":"");
+
+  b.innerHTML=`<strong>${c.name}</strong><span class="small">${c.p1} · ${c.p2}</span>`;
+
+  b.onclick=()=>{
+
+   selectedCombo=c;
+
    document.querySelectorAll("#comboList .subject").forEach(x=>x.classList.remove("active"));
+
    b.classList.add("active");
+
   };
-  cList.appendChild(b);
+
+  $("comboList").appendChild(b);
+
  });
 
- const sList = document.getElementById("singleList");
- allSubjects.forEach(s => {
-  const b = document.createElement("button");
-  b.className = "subject" + (s === selectedSingle ? " active" : "");
-  const count = (window.bank && window.bank[s]) ? window.bank[s].length : 0;
-  b.innerHTML = "<strong>"+s+"</strong><span class='small'>Базада: "+count+" сұрақ</span>";
-  b.onclick = () => {
-   selectedSingle = s;
+ $("singleList").innerHTML="";
+
+ Object.keys(bank).forEach(s=>{
+
+  const b=document.createElement("button");
+
+  b.className="subject"+(s===selectedSingle?" active":"");
+
+  b.innerHTML=`<strong>${s}</strong><span class="small">${bank[s].length} сұрақ</span>`;
+
+  b.onclick=()=>{
+
+   selectedSingle=s;
+
    document.querySelectorAll("#singleList .subject").forEach(x=>x.classList.remove("active"));
+
    b.classList.add("active");
+
   };
-  sList.appendChild(b);
+
+  $("singleList").appendChild(b);
+
  });
- showHistory();
+
+ renderHistory();
+
 }
 
-function setMode(m){
- mode = m;
- document.getElementById("btnFull").classList.toggle("active", m==="full");
- document.getElementById("btnSingle").classList.toggle("active", m==="single");
- document.getElementById("fullSetup").classList.toggle("hidden", m!=="full");
- document.getElementById("singleSetup").classList.toggle("hidden", m!=="single");
+function setMode(value){
+
+ mode=value;
+
+ $("fullSetup").classList.toggle("hidden",value!=="full");
+
+ $("singleSetup").classList.toggle("hidden",value!=="single");
+
+ $("btnFull").classList.toggle("active",value==="full");
+
+ $("btnSingle").classList.toggle("active",value==="single");
+
 }
 
 function startTest(){
- if(!window.bank){
-  alert("questions.js файлы табылмады! Алдымен сұрақтар базасын жүктеңіз.");
-  return;
- }
- activeSections = [];
- userAnswers = {};
- currentSecIdx = 0;
- currentQIdx = 0;
 
- if(mode === "full"){
-  const list = ["Қазақстан тарихы", "Оқу сауаттылығы", "Математикалық сауаттылық", selectedCombo.p1, selectedCombo.p2];
-  list.forEach(sub => {
-   activeSections.push({name: sub, questions: window.bank[sub] || []});
-  });
-  timeLeft = 240 * 60;
-  document.getElementById("examTitle").textContent = "ҰБТ: " + selectedCombo.name;
- } else {
-  activeSections.push({name: selectedSingle, questions: window.bank[selectedSingle] || []});
-  timeLeft = 60 * 60;
-  document.getElementById("examTitle").textContent = "Пәндік тест: " + selectedSingle;
- }
+ if(mode==="full"){
 
- if(activeSections.every(s => s.questions.length === 0)){
-  alert("Таңдалған пәндер бойынша сұрақтар әлі қосылмаған.");
-  return;
+  sections=[
+
+   {name:"Қазақстан тарихы",questions:bank["Қазақстан тарихы"]},
+
+   {name:"Оқу сауаттылығы",questions:bank["Оқу сауаттылығы"]},
+
+   {name:"Математикалық сауаттылық",questions:bank["Математикалық сауаттылық"]},
+
+   {name:selectedCombo.p1,questions:bank[selectedCombo.p1]},
+
+   {name:selectedCombo.p2,questions:bank[selectedCombo.p2]}
+
+  ];
+
+ }else{
+
+  sections=[{name:selectedSingle,questions:bank[selectedSingle]}];
+
  }
 
- document.getElementById("home").classList.add("hidden");
- document.getElementById("results").classList.add("hidden");
- document.getElementById("exam").classList.remove("hidden");
+ sectionIndex=0;
 
- clearInterval(clock);
- clock = setInterval(() => {
+ questionIndex=0;
+
+ answers={};
+
+ timeLeft=mode==="full"?14400:1800;
+
+ $("home").classList.add("hidden");
+
+ $("results").classList.add("hidden");
+
+ $("exam").classList.remove("hidden");
+
+ $("examTitle").textContent=mode==="full"?"ТОЛЫҚ ҰБТ":"ПӘНДІК ТЕСТ";
+
+ if(clock)clearInterval(clock);
+
+ renderQuestion();
+
+ clock=setInterval(()=>{
+
   timeLeft--;
-  if(timeLeft <= 0){ clearInterval(clock); finish(true); return; }
-  let h = String(Math.floor(timeLeft/3600)).padStart(2,"0");
-  let m = String(Math.floor((timeLeft%3600)/60)).padStart(2,"0");
-  let s = String(timeLeft%60).padStart(2,"0");
-  document.getElementById("timer").textContent = h+":"+m+":"+s;
- }, 1000);
 
- render();
+  updateTimer();
+
+  if(timeLeft<=0){
+
+   finish(true);
+
+  }
+
+ },1000);
+
 }
 
-function render(){
- const tabs = document.getElementById("subjectTabs");
- tabs.innerHTML = "";
- activeSections.forEach((sec, idx) => {
-  const b = document.createElement("button");
-  b.className = "sub-tab" + (idx === currentSecIdx ? " active" : "");
-  b.textContent = sec.name + " (" + sec.questions.length + ")";
-  b.onclick = () => { currentSecIdx = idx; currentQIdx = 0; render(); };
-  tabs.appendChild(b);
- });
+function getQuestion(){
 
- const sec = activeSections[currentSecIdx];
- if(!sec.questions.length){
-  document.getElementById("question").textContent = "Бұл пән бойынша сұрақтар базасы толтырылуда...";
-  document.getElementById("options").innerHTML = "";
-  document.getElementById("navigation").innerHTML = "";
-  return;
+ return sections[sectionIndex].questions[questionIndex];
+
+}
+
+function getKey(si,qi){
+
+ return si+"-"+qi;
+
+}
+
+function isCorrect(answer,correct){
+
+ if(Array.isArray(correct)){
+
+  if(!Array.isArray(answer))return false;
+
+  return answer.length===correct.length&&
+
+  [...answer].sort().every((x,i)=>x===[...correct].sort()[i]);
+
  }
 
- const q = sec.questions[currentQIdx];
- const ansKey = currentSecIdx + "_" + currentQIdx;
- const isMulti = Array.isArray(q.a);
+ return answer===correct;
+
+}
+
+function updateTimer(){
+
+ let h=Math.floor(timeLeft/3600);
+
+ let m=Math.floor(timeLeft%3600/60);
+
+ let s=timeLeft%60;
+
+ $("timer").textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+
+ $("timer").classList.toggle("warning",timeLeft<300);
+
+}
+
+function renderQuestion(){
+
+ const section=sections[sectionIndex];
+
+ const q=getQuestion();
+
+ const key=getKey(sectionIndex,questionIndex);
+
+ const answer=answers[key];
+
+ let total=sections.reduce((n,s)=>n+s.questions.length,0);
+
+ let before=sections.slice(0,sectionIndex).reduce((n,s)=>n+s.questions.length,0);
+
+ let number=before+questionIndex+1;
+
+ let answered=Object.keys(answers).length;
+
+ $("subjectTabs").innerHTML="";
+
+ sections.forEach((s,i)=>{
+
+  const b=document.createElement("button");
+
+  b.className="sub-tab"+(i===sectionIndex?" active":"");
+
+  b.textContent=s.name;
+
+  b.onclick=()=>changeSection(i);
+
+  $("subjectTabs").appendChild(b);
+
+ });
+
+ $("bar").style.width=(number/total*100)+"%";
+
+ $("counter").textContent=`Сұрақ ${number} / ${total}`;
+
+ $("answered").textContent=`Жауап: ${answered}/${total}`;
+
+ $("badgeArea").textContent=section.name;
+
+ $("contextArea").innerHTML=q.context?
+
+ `<div class="context-box">${q.context}</div>`:"";
+
+ $("question").textContent=q.q;
+
+ $("hint").textContent=Array.isArray(q.a)
+
+ ?"Бірнеше дұрыс жауапты таңда.":"Бір дұрыс жауапты таңда.";
+
+ $("options").innerHTML="";
+
+ q.o.forEach((option,i)=>{
+
+  const b=document.createElement("button");
+
+  const selected=Array.isArray(answer)?answer.includes(i):answer===i;
+
+  b.className="option"+(selected?" selected":"");
+
+  b.textContent=String.fromCharCode(65+i)+". "+option;
+
+  b.onclick=()=>selectAnswer(i);
+
+  $("options").appendChild(b);
+
+ });
+
+ renderNavigation();
+
+ updateTimer();
+
+}
+
+function selectAnswer(index){
+
+ const q=getQuestion();
+
+ const key=getKey(sectionIndex,questionIndex);
+
+ if(Array.isArray(q.a)){
+
+  let current=Array.isArray(answers[key])?[...answers[key]]:[];
+
+  if(current.includes(index)){
+
+   current=current.filter(x=>x!==index);
+
+  }else{
+
+   current.push(index);
+
+  }
+
+  answers[key]=current;
+
+ }else{
+
+  answers[key]=index;
+
+ }
+
+ renderQuestion();
+
+}
+
+function renderNavigation(){
+
+ $("navigation").innerHTML="";
+
+ sections[sectionIndex].questions.forEach((q,i)=>{
+
+  const b=document.createElement("button");
+
+  const key=getKey(sectionIndex,i);
+
+  b.textContent=i+1;
+
+  if(answers[key]!==undefined)b.classList.add("done");
+
+  if(i===questionIndex)b.classList.add("current");
+
+  b.onclick=()=>{
+
+   questionIndex=i;
+
+   renderQuestion();
+
+  };
+
+  $("navigation").appendChild(b);
+
+ });
+
+}
+
+function changeSection(index){
+
+ sectionIndex=index;
+
+ questionIndex=0;
+
+ renderQuestion();
+
+}
+
+function next(){
+
+ if(questionIndex<sections[sectionIndex].questions.length-1){
+
+  questionIndex++;
+
+ }else if(sectionIndex<sections.length-1){
+
+  sectionIndex++;
+
+  questionIndex=0;
+
+ }else{
+
+  alert("Соңғы сұраққа жеттің!");
+
+  return;
+
+ }
+
+ renderQuestion();
+
+}
+
+function previous(){
+
+ if(questionIndex>0){
+
+  questionIndex--;
+
+ }else if(sectionIndex>0){
+
+  sectionIndex--;
+
+  questionIndex=sections[sectionIndex].questions.length-1;
+
+ }
+
+ renderQuestion();
+
+}
+
+/* =========================
+
+   НӘТИЖЕ
+
+========================= */
+
+function finish(auto=false){
+
+ if(!auto){
+
+  const total=sections.reduce((n,s)=>n+s.questions.length,0);
+
+  const unanswered=total-Object.keys(answers).length;
+
+  if(unanswered>0){
+
+   if(!confirm(`${unanswered} сұрақ жауапсыз қалды. Тестті аяқтайсың ба?`))return;
+
+  }else{
+
+   if(!confirm("Тестті аяқтағың келе ме?"))return;
+
+  }
+
+ }
+
+ if(clock){
+
+  clearInterval(clock);
+
+  clock=null;
+
+ }
+
+ let correctCount=0;
+
+ let wrongCount=0;
+
+ let total=0;
+
+ let breakdown="";
+
+ let review="";
+
+ sections.forEach((section,si)=>{
+
+  let correct=0;
+
+  section.questions.forEach((q,qi)=>{
+
+   total++;
+
+   const answer=answers[getKey(si,qi)];
+
+   const ok=isCorrect(answer,q.a);
+
+   if(ok){
+
+    correctCount++;
+
+    correct++;
+
+   }else{
+
+    wrongCount++;
+
+    const userText=answer===undefined?
+
+     "Жауап берілмеді":
+
+     Array.isArray(answer)?
+
+      answer.map(i=>q.o[i]).join(", "):
+
+      q.o[answer];
+
+    const correctText=Array.isArray(q.a)?
+
+     q.a.map(i=>q.o[i]).join(", "):
+
+     q.o[q.a];
+
+    review+=`
+
+     <div class="review-item">
+
+      <strong>${section.name}</strong>
+
+      ${q.q}
+
+      <p class="bad">Сенің жауабың: ${userText}</p>
+
+      <p class="good">Дұрыс жауап: ${correctText}</p>
+
+     </div>`;
+
+   }
+
+  });
+
+  const percent=Math.round(correct/section.questions.length*100);
+
+  breakdown+=`
+
+   <div style="margin:17px 0">
+
+    <strong>${section.name}</strong>
+
+    <div class="progress">
+
+     <div class="bar" style="width:${percent}%"></div>
+
+    </div>
+
+    <span class="small">${correct}/${section.questions.length} · ${percent}%</span>
+
+   </div>`;
+
+ });
+
+ const percent=Math.round(correctCount/total*100);
+
+ $("score").textContent=`${correctCount}/${total}`;
+
+ $("correctStat").textContent=correctCount;
+
+ $("wrongStat").textContent=wrongCount;
+
+ $("percentStat").textContent=percent+"%";
+
+ $("feedback").textContent=auto?
+
+ "Уақыт аяқталды. Нәтиже автоматты түрде есептелді.":
+
+ percent>=80?
+
+ "Өте жақсы! Дайындықты жалғастыр.":
+
+ percent>=50?
+
+ "Жақсы бастама. Қателеріңді қайтала.":
+
+ "Әлі де дайындалу керек. Қателерді мұқият талда.";
+
+ $("breakdown").innerHTML=breakdown;
+
+ $("review").innerHTML=review||
+
+ "<p class='good'>Құттықтаймыз! Барлық жауап дұрыс!</p>";
+
+ saveResult(correctCount,total,percent);
+
+ $("exam").classList.add("hidden");
+
+ $("results").classList.remove("hidden");
+
+ window.scrollTo(0,0);
+
+}
+
+/* =========================
+
+   ТАРИХ
+
+========================= */
+
+function saveResult(correct,total,percent){
+
+ let history=getHistory();
+
+ history.unshift({
+
+  date:new Date().toLocaleString("kk-KZ"),
+
+  subject:mode==="full"?"Толық ҰБТ":selectedSingle,
+
+  correct,
+
+  total,
+
+  percent
+
+ });
+
+ history=history.slice(0,20);
+
+ try{
+
+  localStorage.setItem("ubtHistory",JSON.stringify(history));
+
+ }catch(e){
+
+  console.warn("Тарих сақталмады.");
+
+ }
+
+ renderHistory();
+
+}
+
+function getHistory(){
+
+ try{
+
+  const data=JSON.parse(localStorage.getItem("ubtHistory")||"[]");
+
+  return Array.isArray(data)?data:[];
+
+ }catch(e){
+
+  return [];
+
+ }
+
+}
+
+function renderHistory(){
+
+ const history=getHistory();
+
+ if(!history.length){
+
+  $("history").innerHTML='<p class="small">Әзірге тест тапсырған жоқсың.</p>';
+
+  return;
+
+ }
+
+ $("history").innerHTML=history.map(item=>`
+
+  <div class="context-box">
+
+   <strong>${item.subject}</strong><br>
+
+   ${item.correct}/${item.total} дұрыс · ${item.percent}%<br>
+
+   <span class="small">${item.date}</span>
+
+  </div>
+
+ `).join("");
+
+}
+
+function clearHistory(){
+
+ if(!confirm("Барлық нәтижелерді өшіресің бе?"))return;
+
+ localStorage.removeItem("ubtHistory");
+
+ renderHistory();
+
+}
+
+function goHome(){
+
+ if(clock){
+
+  clearInterval(clock);
+
+  clock=null;
+
+ }
+
+ $("results").classList.add("hidden");
+
+ $("exam").classList.add("hidden");
+
+ $("home").classList.remove("hidden");
+
+ renderHistory();
+
+ window.scrollTo(0,0);
+
+}
+
+initUI();
+
+</script>
+
+</body>
+
+</html>
