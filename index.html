@@ -1,415 +1,259 @@
 <!DOCTYPE html>
-
 <html lang="kk">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ҰБТ PRO</title>
-
+<title>ҰБТ PRO — Толық нұсқа (140 балл)</title>
 <style>
-
 *{box-sizing:border-box}
-
 body{margin:0;background:#f5f7f4;color:#202b25;font-family:Arial,sans-serif}
-
 header{background:#173f2c;color:white;padding:24px 18px}
-
 header h1{margin:0;font-size:27px;letter-spacing:1px}
-
 header p{margin:8px 0 0;color:#d5e5d8}
-
-main{max-width:850px;margin:25px auto;padding:0 15px}
-
+main{max-width:900px;margin:25px auto;padding:0 15px}
 .card{background:white;border:1px solid #e3e9e2;border-radius:18px;padding:22px;margin-bottom:17px}
-
-h2{font-size:21px;margin-top:0}
-
-.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-
-.subject{border:1px solid #dce5dc;background:#fff;border-radius:13px;padding:17px 12px;text-align:left;cursor:pointer;color:#263b2e}
-
+h2{font-size:20px;margin-top:0}
+.mode-tabs{display:flex;gap:10px;margin-bottom:18px}
+.mode-btn{flex:1;background:#edf2ed;color:#23442f;font-weight:bold}
+.mode-btn.active{background:#205b3b;color:white}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:15px}
+.subject{border:1px solid #dce5dc;background:#fff;border-radius:13px;padding:14px 12px;text-align:left;cursor:pointer;color:#263b2e}
 .subject:hover,.subject.active{border:2px solid #286342;background:#eff6ef}
-
-.subject strong{display:block;margin-bottom:7px}
-
+.subject strong{display:block;margin-bottom:5px;font-size:15px}
 button{background:#205b3b;color:white;border:0;border-radius:11px;padding:13px 18px;font-size:15px;cursor:pointer}
-
 button:disabled{opacity:.4;cursor:default}
-
 .secondary{background:#edf2ed;color:#23442f}
-
 .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-
 .topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#526557;font-size:14px}
-
-.progress{height:8px;background:#e8eee8;border-radius:9px;margin:15px 0;overflow:hidden}
-
+.subject-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;border-bottom:1px solid #e3e9e2;padding-bottom:10px}
+.sub-tab{padding:8px 12px;font-size:13px;background:#edf2ed;color:#263b2e;border-radius:8px}
+.sub-tab.active{background:#173f2c;color:white}
+.progress{height:8px;background:#e8eee8;border-radius:9px;margin:12px 0;overflow:hidden}
 .bar{height:100%;width:0;background:#31754b;transition:.2s}
-
-.option{display:block;width:100%;text-align:left;background:#f4f7f3;color:#263b2e;margin:9px 0;border:1px solid #e0e8df}
-
-.option.selected{background:#e2f0e5;border:2px solid #32734a}
-
-.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px;margin:18px 0}
-
-.nav button{padding:9px 3px;background:#edf2ed;color:#294633}
-
+.context-box{background:#f8faf7;border-left:4px solid #286342;padding:12px 15px;margin:12px 0;font-size:14px;line-height:1.5;border-radius:0 8px 8px 0}
+.option{display:block;width:100%;text-align:left;background:#f4f7f3;color:#263b2e;margin:9px 0;border:1px solid #e0e8df;line-height:1.4}
+.option.selected{background:#e2f0e5;border:2px solid #32734a;font-weight:bold}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:18px 0}
+.nav button{padding:8px 3px;background:#edf2ed;color:#294633;font-size:13px}
 .nav button.done{background:#d9ebdd}
-
 .nav button.current{background:#205b3b;color:white}
-
 .small{font-size:13px;color:#68786d}
-
+.badge{display:inline-block;background:#e2f0e5;color:#173f2c;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:bold;margin-bottom:8px}
 .hidden{display:none}
-
 .result{font-size:32px;color:#205b3b;font-weight:bold}
-
 footer{text-align:center;color:#78847b;padding:25px;font-size:12px}
-
 </style>
-
 </head>
-
 <body>
 
 <header>
-
 <h1>ҰБТ PRO</h1>
-
-<p>Білім. Дайындық. Нәтиже.</p>
-
+<p>Білім. Дайындық. Нәтиже. (140 балдық жүйе)</p>
 </header>
 
 <main>
-
 <section id="home">
-
 <div class="card">
+<h2>Режимді таңда</h2>
+<div class="mode-tabs">
+<button class="mode-btn active" id="btnFull" onclick="setMode('full')">Толық ҰБТ (140 балл)</button>
+<button class="mode-btn" id="btnSingle" onclick="setMode('single')">Бір пән бойынша</button>
+</div>
 
-<h2>Қош келдің!</h2>
+<div id="fullSetup">
+<p class="small">Міндетті пәндер (Қазақстан тарихы 20, Оқу сауаттылығы 10, Мат. сауаттылық 10) автоматты түрде қосылады. Бейіндік комбинацияны таңда:</p>
+<div class="subjects" id="comboList"></div>
+</div>
 
-<p>Өз пәніңді таңда да, біліміңді тексер. Әр сұраққа мұқият жауап бер.</p>
-
-<div class="subjects" id="subjects"></div>
+<div id="singleSetup" class="hidden">
+<p class="small">Бір пәнді таңдап, тақырыптық тест тапсыр:</p>
+<div class="subjects" id="singleList"></div>
+</div>
 
 <br>
-
 <button onclick="startTest()">Тестті бастау</button>
-
-<p class="small">Бұл — бастапқы демо-нұсқа. Сұрақтар базасы кейін толықтырылады.</p>
-
 </div>
 
 <div class="card">
-
 <h2>Менің нәтижелерім</h2>
-
 <div id="history">Әзірге тест тапсырған жоқсың.</div>
-
 </div>
-
 </section>
 
 <section id="exam" class="hidden">
-
 <div class="card">
-
 <div class="topline">
-
-<span id="subjectName"></span>
-
-<strong id="timer">00:00</strong>
-
+<strong id="examTitle">ҰБТ</strong>
+<strong id="timer">04:00:00</strong>
 </div>
+
+<div class="subject-tabs" id="subjectTabs"></div>
 
 <div class="progress"><div class="bar" id="bar"></div></div>
-
 <div class="topline">
-
 <span id="counter"></span><span id="answered"></span>
-
 </div>
 
-<h2 id="question"></h2>
-
+<div id="badgeArea" style="margin-top:12px"></div>
+<div id="contextArea"></div>
+<h2 id="question" style="margin-top:8px"></h2>
 <div id="options"></div>
 
 <div class="nav" id="navigation"></div>
 
 <div class="row">
-
 <button class="secondary" onclick="previous()">← Артқа</button>
-
 <button onclick="next()">Келесі →</button>
-
-<button class="secondary" onclick="finish()">Тестті аяқтау</button>
-
+<button style="margin-left:auto;background:#8f2d2d" onclick="finish()">Тестті аяқтау</button>
 </div>
-
 </div>
-
 </section>
 
 <section id="results" class="hidden">
-
 <div class="card">
-
 <h2>Тест нәтижесі</h2>
-
 <div class="result" id="score"></div>
-
 <p id="feedback"></p>
-
+<div id="breakdown"></div>
+<hr style="border:0;border-top:1px solid #e3e9e2;margin:20px 0">
 <div id="review"></div>
-
 <br>
-
 <button onclick="goHome()">Басты бетке оралу</button>
-
 </div>
-
 </section>
-
 </main>
 
-<footer>ҰБТ PRO · Оқу — сенің болашағыңа инвестиция</footer>
+<footer>ҰБТ PRO · Ұлттық бірыңғай тестілеуге дайындық платформасы</footer>
 
+<script src="questions.js"></script>
 <script>
-
-const subjects = [
-
-"Математикалық сауаттылық",
-
-"Оқу сауаттылығы",
-
-"Қазақстан тарихы",
-
-"География",
-
-"Математика"
-
+const combos = [
+ {id:"geo-math", name:"География + Математика", p1:"География", p2:"Математика"},
+ {id:"phys-math", name:"Физика + Математика", p1:"Физика", p2:"Математика"},
+ {id:"bio-chem", name:"Биология + Химия", p1:"Биология", p2:"Химия"},
+ {id:"inf-math", name:"Информатика + Математика", p1:"Информатика", p2:"Математика"},
+ {id:"hist-law", name:"Дүниежүзі тарихы + Құқық негіздері", p1:"Дүниежүзі тарихы", p2:"Құқық негіздері"},
+ {id:"eng-hist", name:"Ағылшын тілі + Дүниежүзі тарихы", p1:"Ағылшын тілі", p2:"Дүниежүзі тарихы"}
 ];
 
-const bank = {
+const allSubjects = [
+ "Қазақстан тарихы", "Оқу сауаттылығы", "Математикалық сауаттылық",
+ "Математика", "География", "Физика", "Биология", "Химия",
+ "Информатика", "Дүниежүзі тарихы", "Құқық негіздері", "Ағылшын тілі"
+];
 
-"Математикалық сауаттылық":[
+let mode = "full";
+let selectedCombo = combos[0];
+let selectedSingle = allSubjects[0];
+let activeSections = [];
+let currentSecIdx = 0;
+let currentQIdx = 0;
+let userAnswers = {};
+let timeLeft = 240 * 60;
+let clock = null;
 
-{q:"Тауардың бағасы 20%-ға арзандап, 8000 теңге болды. Бастапқы бағасы қанша?",o:["9000 тг","9600 тг","10000 тг","12000 тг"],a:2},
+function initUI(){
+ const cList = document.getElementById("comboList");
+ combos.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "subject" + (c.id === selectedCombo.id ? " active" : "");
+  b.innerHTML = "<strong>"+c.name+"</strong><span class='small'>120 сұрақ · 140 балл</span>";
+  b.onclick = () => {
+   selectedCombo = c;
+   document.querySelectorAll("#comboList .subject").forEach(x=>x.classList.remove("active"));
+   b.classList.add("active");
+  };
+  cList.appendChild(b);
+ });
 
-{q:"Автокөлік 3 сағатта 240 км жүрді. Оның орташа жылдамдығы қандай?",o:["60 км/сағ","70 км/сағ","80 км/сағ","90 км/сағ"],a:2}
+ const sList = document.getElementById("singleList");
+ allSubjects.forEach(s => {
+  const b = document.createElement("button");
+  b.className = "subject" + (s === selectedSingle ? " active" : "");
+  const count = (window.bank && window.bank[s]) ? window.bank[s].length : 0;
+  b.innerHTML = "<strong>"+s+"</strong><span class='small'>Базада: "+count+" сұрақ</span>";
+  b.onclick = () => {
+   selectedSingle = s;
+   document.querySelectorAll("#singleList .subject").forEach(x=>x.classList.remove("active"));
+   b.classList.add("active");
+  };
+  sList.appendChild(b);
+ });
+ showHistory();
+}
 
-],
-
-"Оқу сауаттылығы":[
-
-{q:"Мәтінді оқы: «Кітап оқу адамның сөздік қорын байытып, ойлау қабілетін дамытады. Күн сайын оқу әдеті білімді тереңдетеді». Мәтіннің негізгі ойы қандай?",o:["Кітап қымбат тұрады","Оқу адамның дамуына көмектеседі","Барлық кітап бірдей","Оқу тек мектепте қажет"],a:1},
-
-{q:"Мәтіндегі «сөздік қорын байыту» тіркесінің мағынасы қандай?",o:["Көп сөйлеу","Жаңа сөздерді меңгеру","Өлең жазу","Дауысты қатты шығару"],a:1}
-
-],
-
-"Қазақстан тарихы":[
-
-{q:"Қазақ хандығының негізін қалаған хандарды белгіле.",o:["Абылай мен Әбілқайыр","Керей мен Жәнібек","Қасым мен Тәуке","Есім мен Хақназар"],a:1},
-
-{q:"Қазақстан тәуелсіздігін қай жылы жариялады?",o:["1986 жылы","1990 жылы","1991 жылы","1995 жылы"],a:2}
-
-],
-
-"География":[
-
-{q:"Жер шарындағы ең үлкен мұхитты ата.",o:["Атлант мұхиты","Үнді мұхиты","Солтүстік Мұзды мұхит","Тынық мұхиты"],a:3},
-
-{q:"Қазақстанның ең биік нүктесі қайсы?",o:["Хан Тәңірі","Бесбақан","Мұзтау","Қаратау"],a:0}
-
-],
-
-"Математика":[
-
-{q:"Теңдеуді шеш: 3x + 7 = 22.",o:["3","4","5","6"],a:2},
-
-{q:"Тік төртбұрыштың ұзындығы 8 см, ені 5 см. Ауданы қанша?",o:["13 см²","26 см²","40 см²","80 см²"],a:2}
-
-]
-
-};
-
-let chosen=subjects[0], questions=[], answers={}, index=0, seconds=0, clock=null;
-
-const subjectBox=document.getElementById("subjects");
-
-subjects.forEach(s=>{
-
- const b=document.createElement("button");
-
- b.className="subject";
-
- b.innerHTML="<strong>"+s+"</strong><span class='small'>Тақырыптық тест</span>";
-
- b.onclick=()=>{chosen=s;document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));b.classList.add("active")};
-
- subjectBox.appendChild(b);
-
- if(s===chosen)b.classList.add("active");
-
-});
+function setMode(m){
+ mode = m;
+ document.getElementById("btnFull").classList.toggle("active", m==="full");
+ document.getElementById("btnSingle").classList.toggle("active", m==="single");
+ document.getElementById("fullSetup").classList.toggle("hidden", m!=="full");
+ document.getElementById("singleSetup").classList.toggle("hidden", m!=="single");
+}
 
 function startTest(){
+ if(!window.bank){
+  alert("questions.js файлы табылмады! Алдымен сұрақтар базасын жүктеңіз.");
+  return;
+ }
+ activeSections = [];
+ userAnswers = {};
+ currentSecIdx = 0;
+ currentQIdx = 0;
 
- questions=bank[chosen];answers={};index=0;seconds=0;
+ if(mode === "full"){
+  const list = ["Қазақстан тарихы", "Оқу сауаттылығы", "Математикалық сауаттылық", selectedCombo.p1, selectedCombo.p2];
+  list.forEach(sub => {
+   activeSections.push({name: sub, questions: window.bank[sub] || []});
+  });
+  timeLeft = 240 * 60;
+  document.getElementById("examTitle").textContent = "ҰБТ: " + selectedCombo.name;
+ } else {
+  activeSections.push({name: selectedSingle, questions: window.bank[selectedSingle] || []});
+  timeLeft = 60 * 60;
+  document.getElementById("examTitle").textContent = "Пәндік тест: " + selectedSingle;
+ }
+
+ if(activeSections.every(s => s.questions.length === 0)){
+  alert("Таңдалған пәндер бойынша сұрақтар әлі қосылмаған.");
+  return;
+ }
 
  document.getElementById("home").classList.add("hidden");
-
  document.getElementById("results").classList.add("hidden");
-
  document.getElementById("exam").classList.remove("hidden");
 
- document.getElementById("subjectName").textContent=chosen;
-
  clearInterval(clock);
-
- clock=setInterval(()=>{
-
- seconds++;
-
- let m=String(Math.floor(seconds/60)).padStart(2,"0");
-
- let s=String(seconds%60).padStart(2,"0");
-
- document.getElementById("timer").textContent=m+":"+s;
-
- },1000);
+ clock = setInterval(() => {
+  timeLeft--;
+  if(timeLeft <= 0){ clearInterval(clock); finish(true); return; }
+  let h = String(Math.floor(timeLeft/3600)).padStart(2,"0");
+  let m = String(Math.floor((timeLeft%3600)/60)).padStart(2,"0");
+  let s = String(timeLeft%60).padStart(2,"0");
+  document.getElementById("timer").textContent = h+":"+m+":"+s;
+ }, 1000);
 
  render();
-
 }
 
 function render(){
-
- const q=questions[index];
-
- document.getElementById("counter").textContent="Сұрақ "+(index+1)+" / "+questions.length;
-
- document.getElementById("answered").textContent="Жауап берілді: "+Object.keys(answers).length;
-
- document.getElementById("bar").style.width=(Object.keys(answers).length/questions.length*100)+"%";
-
- document.getElementById("question").textContent=q.q;
-
- const box=document.getElementById("options");box.innerHTML="";
-
- q.o.forEach((option,i)=>{
-
-  const b=document.createElement("button");
-
-  b.className="option"+(answers[index]===i?" selected":"");
-
-  b.textContent=String.fromCharCode(65+i)+". "+option;
-
-  b.onclick=()=>{answers[index]=i;render()};
-
-  box.appendChild(b);
-
+ const tabs = document.getElementById("subjectTabs");
+ tabs.innerHTML = "";
+ activeSections.forEach((sec, idx) => {
+  const b = document.createElement("button");
+  b.className = "sub-tab" + (idx === currentSecIdx ? " active" : "");
+  b.textContent = sec.name + " (" + sec.questions.length + ")";
+  b.onclick = () => { currentSecIdx = idx; currentQIdx = 0; render(); };
+  tabs.appendChild(b);
  });
 
- const nav=document.getElementById("navigation");nav.innerHTML="";
+ const sec = activeSections[currentSecIdx];
+ if(!sec.questions.length){
+  document.getElementById("question").textContent = "Бұл пән бойынша сұрақтар базасы толтырылуда...";
+  document.getElementById("options").innerHTML = "";
+  document.getElementById("navigation").innerHTML = "";
+  return;
+ }
 
- questions.forEach((q,i)=>{
-
-  const b=document.createElement("button");
-
-  b.textContent=i+1;
-
-  b.className=(answers[i]!==undefined?"done ":"")+(i===index?"current":"");
-
-  b.onclick=()=>{index=i;render()};
-
-  nav.appendChild(b);
-
- });
-
-}
-
-function next(){if(index<questions.length-1){index++;render()}}
-
-function previous(){if(index>0){index--;render()}}
-
-function finish(){
-
- if(!confirm("Тестті аяқтап, нәтижені көргің келе ме?"))return;
-
- clearInterval(clock);
-
- let correct=0;
-
- questions.forEach((q,i)=>{if(answers[i]===q.a)correct++});
-
- document.getElementById("exam").classList.add("hidden");
-
- document.getElementById("results").classList.remove("hidden");
-
- document.getElementById("score").textContent=correct+" / "+questions.length;
-
- document.getElementById("feedback").textContent="Дұрыс жауап: "+Math.round(correct/questions.length*100)+"%. Уақыт: "+document.getElementById("timer").textContent;
-
- let review="<h3>Жауаптарды талдау</h3>";
-
- questions.forEach((q,i)=>{
-
-  let ok=answers[i]===q.a;
-
-  review+="<p><b>"+(i+1)+". "+q.q+"</b><br>";
-
-  review+="Сенің жауабың: "+(answers[i]===undefined?"Жауап жоқ":q.o[answers[i]])+"<br>";
-
-  review+="Дұрыс жауап: "+q.o[q.a]+"<br>";
-
-  review+=ok?"<span style='color:green'>Дұрыс</span>":"<span style='color:#b33'>Қате</span>";
-
-  review+="</p>";
-
- });
-
- document.getElementById("review").innerHTML=review;
-
- let old=JSON.parse(localStorage.getItem("ubtResults")||"[]");
-
- old.unshift({subject:chosen,score:correct,total:questions.length,date:new Date().toLocaleDateString("kk-KZ")});
-
- localStorage.setItem("ubtResults",JSON.stringify(old.slice(0,30)));
-
-}
-
-function goHome(){
-
- document.getElementById("results").classList.add("hidden");
-
- document.getElementById("home").classList.remove("hidden");
-
- showHistory();
-
-}
-
-function showHistory(){
-
- let old=JSON.parse(localStorage.getItem("ubtResults")||"[]");
-
- document.getElementById("history").innerHTML=old.length?
-
- old.map(x=>"<p>"+x.date+" · "+x.subject+" — <b>"+x.score+"/"+x.total+"</b></p>").join("")
-
- :"Әзірге тест тапсырған жоқсың.";
-
-}
-
-showHistory();
-
-</script>
-
-</body>
-
-</html>
+ const q = sec.questions[currentQIdx];
+ const ansKey = currentSecIdx + "_" + currentQIdx;
+ const isMulti = Array.isArray(q.a);
